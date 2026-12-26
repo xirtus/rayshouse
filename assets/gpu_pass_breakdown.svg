@@ -1,19 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 530" width="1140" height="530" role="img" aria-label="Apple M5 Hardware GPU Pass Timings — Wave 10 vs Wave 9 vs Baseline">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 530" width="1140" height="530" role="img" aria-label="Apple M5 Hardware GPU Pass Timings — Wave 11 vs Wave 10 vs Baseline">
   <rect width="1140" height="530" rx="14" fill="#0b1120" stroke="#1e293b" stroke-width="1.5"/>
 
-  <text x="34" y="40" fill="#f8fafc" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700">Apple M5 Metal — Hardware GPU Pass Timings (Wave 10 · 16 Slots)</text>
-  <text x="34" y="62" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">1920×1080 · fernbank_m3_station3_plunge_pool_caustics · split (10,11)+(14,15) + merged_interval_ticks union</text>
+  <text x="34" y="40" fill="#f8fafc" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700">Apple M5 Metal — Hardware GPU Pass Timings (Wave 11 · Single-Light Fast-Path)</text>
+  <text x="34" y="62" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">1920×1080 · fernbank_m3_station3_plunge_pool_caustics (light_count=1) · 16-slot union · 19.91 ms total GPU (50.2 FPS!)</text>
 
-  <!-- Legend on dedicated row (no title/subtitle overlap) -->
+  <!-- Legend on dedicated row -->
   <g transform="translate(34,78)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#cbd5e1">
     <rect x="0" y="0" width="12" height="12" rx="3" fill="#475569"/>
-    <text x="18" y="10.5">Wave 10 Baseline</text>
+    <text x="18" y="10.5">Wave 11 Baseline</text>
     <rect x="158" y="0" width="12" height="12" rx="3" fill="#8b5cf6"/>
-    <text x="176" y="10.5">Wave 9 Moonshot</text>
-    <rect x="314" y="0" width="12" height="12" rx="3" fill="#22d3ee"/>
-    <text x="332" y="10.5">Wave 10 Moonshot</text>
+    <text x="176" y="10.5">Wave 10 Moonshot</text>
+    <rect x="318" y="0" width="12" height="12" rx="3" fill="#22d3ee"/>
+    <text x="336" y="10.5">Wave 11 Moonshot</text>
     <rect x="478" y="0" width="12" height="12" rx="3" fill="#10b981"/>
-    <text x="496" y="10.5">Wave 10 Fixed VolPlumes</text>
+    <text x="496" y="10.5">Wave 11 Fast-Path Wins</text>
   </g>
 
   <!-- Gridlines (x=250 to x=1030 => 780px = 90ms => 8.6667 px/ms) -->
@@ -42,84 +42,84 @@
     <text x="1030" y="480">90 ms</text>
   </g>
 
-  <!-- Row 1: m3_gi (base 85.18ms -> 738.2px, moon 0) -->
+  <!-- Row 1: m3_gi (base 80.08ms -> 694.0px, moon 0) -->
   <g transform="translate(0,116)">
     <text x="236" y="18" text-anchor="end" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="600">M3 GI (Replaced)</text>
-    <rect x="250" y="2" width="738.2" height="10" rx="3" fill="#475569"/>
-    <text x="995" y="11" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">85.18 ms</text>
+    <rect x="250" y="2" width="694.0" height="10" rx="3" fill="#475569"/>
+    <text x="951" y="11" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">80.08 ms</text>
     <rect x="250" y="14" width="2" height="10" rx="1" fill="#8b5cf6"/>
     <rect x="250" y="26" width="2" height="10" rx="1" fill="#22d3ee"/>
     <text x="258" y="35" fill="#10b981" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">0.00 ms (replaced by Soma + TurboPT)</text>
   </g>
 
-  <!-- Row 2: m1_m2 (base 18.07ms -> 156.6px, w9 11.91ms -> 103.2px, w10 13.61ms -> 118.0px) -->
+  <!-- Row 2: m1_m2 (base 9.28ms -> 80.5px, w10 13.61ms -> 118.0px, w11 9.45ms -> 81.9px) -->
   <g transform="translate(0,166)">
-    <text x="236" y="18" text-anchor="end" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="600">M1/M2 Direct DI</text>
-    <rect x="250" y="2" width="156.6" height="10" rx="3" fill="#475569"/>
-    <text x="413" y="11" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">18.07 ms</text>
-    <rect x="250" y="14" width="103.2" height="10" rx="3" fill="#8b5cf6"/>
-    <text x="360" y="23" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">11.91 ms</text>
-    <rect x="250" y="26" width="118.0" height="10" rx="3" fill="#22d3ee"/>
-    <text x="375" y="35" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">13.61 ms (prep+guide+3×ReSTIR)</text>
+    <text x="236" y="18" text-anchor="end" fill="#10b981" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700">M1/M2 Direct DI</text>
+    <rect x="250" y="2" width="80.5" height="10" rx="3" fill="#475569"/>
+    <text x="337" y="11" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">9.28 ms (was 18.07 ms in W10 · 1.95×)</text>
+    <rect x="250" y="14" width="118.0" height="10" rx="3" fill="#8b5cf6"/>
+    <text x="375" y="23" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">13.61 ms (3× ReSTIR on 1-light)</text>
+    <rect x="250" y="26" width="81.9" height="10" rx="3" fill="#10b981"/>
+    <text x="339" y="35" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">9.45 ms (1.44× · 1-light fast-path)</text>
   </g>
 
-  <!-- Row 3: soma_ms (w9 4.44ms -> 38.5px, w10 4.67ms -> 40.5px) -->
+  <!-- Row 3: soma_ms (w10 4.67ms -> 40.5px, w11 4.51ms -> 39.1px) -->
   <g transform="translate(0,216)">
     <text x="236" y="18" text-anchor="end" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="600">Soma HoloGrid v2</text>
     <rect x="250" y="2" width="2" height="10" rx="1" fill="#475569"/>
-    <rect x="250" y="14" width="38.5" height="10" rx="3" fill="#8b5cf6"/>
-    <text x="295" y="23" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">4.44 ms</text>
-    <rect x="250" y="26" width="40.5" height="10" rx="3" fill="#22d3ee"/>
-    <text x="297" y="35" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">4.67 ms (¼-res hoisted)</text>
+    <rect x="250" y="14" width="40.5" height="10" rx="3" fill="#8b5cf6"/>
+    <text x="297" y="23" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">4.67 ms</text>
+    <rect x="250" y="26" width="39.1" height="10" rx="3" fill="#22d3ee"/>
+    <text x="296" y="35" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">4.51 ms (¼-res hoisted)</text>
   </g>
 
-  <!-- Row 4: denoise_resolve (base 11.62ms -> 100.7px, w9 3.95ms -> 34.3px, w10 4.45ms -> 38.6px) -->
+  <!-- Row 4: denoise_resolve (base 10.91ms -> 94.5px, w10 4.45ms -> 38.6px, w11 1.95ms -> 16.9px) -->
   <g transform="translate(0,266)">
-    <text x="236" y="18" text-anchor="end" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="600">Denoise + Resolve</text>
-    <rect x="250" y="2" width="100.7" height="10" rx="3" fill="#475569"/>
-    <text x="357" y="11" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">11.62 ms</text>
-    <rect x="250" y="14" width="34.3" height="10" rx="3" fill="#8b5cf6"/>
-    <text x="290" y="23" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">3.95 ms</text>
-    <rect x="250" y="26" width="38.6" height="10" rx="3" fill="#22d3ee"/>
-    <text x="295" y="35" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">4.45 ms (cm+denoise+resolve+pack)</text>
+    <text x="236" y="18" text-anchor="end" fill="#10b981" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700">Denoise + Resolve</text>
+    <rect x="250" y="2" width="94.5" height="10" rx="3" fill="#475569"/>
+    <text x="351" y="11" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">10.91 ms</text>
+    <rect x="250" y="14" width="38.6" height="10" rx="3" fill="#8b5cf6"/>
+    <text x="295" y="23" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">4.45 ms</text>
+    <rect x="250" y="26" width="16.9" height="10" rx="3" fill="#10b981"/>
+    <text x="274" y="35" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">1.95 ms (2.28× faster! · cm+denoise+resolve+pack)</text>
   </g>
 
-  <!-- Row 5: vol_plumes_ms (FIXED! base 79.23->1.46ms = 12.7px, w9 11.63ms = 100.8px, w10 1.84ms = 15.9px) -->
+  <!-- Row 5: turbo_pt (w10 1.90ms -> 16.5px, w11 1.85ms -> 16.0px) -->
   <g transform="translate(0,316)">
-    <text x="236" y="18" text-anchor="end" fill="#10b981" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700">VolPlumes (FIXED)</text>
-    <rect x="250" y="2" width="12.7" height="10" rx="3" fill="#475569"/>
-    <text x="269" y="11" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">1.46 ms (was 79.23 ms* overlap in W9!)</text>
-    <rect x="250" y="14" width="100.8" height="10" rx="3" fill="#8b5cf6" fill-opacity="0.7"/>
-    <text x="357" y="23" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">11.63 ms* (old overlapped span)</text>
-    <rect x="250" y="26" width="15.9" height="10" rx="3" fill="#10b981"/>
-    <text x="272" y="35" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">1.84 ms (6.3× cleaner · split slots 10,11 + 14,15)</text>
-  </g>
-
-  <!-- Row 6: turbo_pt (w9 1.82ms -> 15.8px, w10 1.90ms -> 16.5px) -->
-  <g transform="translate(0,366)">
     <text x="236" y="18" text-anchor="end" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="600">HW TurboPT (RQ)</text>
     <rect x="250" y="2" width="2" height="10" rx="1" fill="#475569"/>
-    <rect x="250" y="14" width="15.8" height="10" rx="3" fill="#8b5cf6"/>
-    <text x="272" y="23" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">1.82 ms</text>
-    <rect x="250" y="26" width="16.5" height="10" rx="3" fill="#22d3ee"/>
-    <text x="273" y="35" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">1.90 ms · full-screen masked · 12,838 analytic lobes</text>
+    <rect x="250" y="14" width="16.5" height="10" rx="3" fill="#8b5cf6"/>
+    <text x="273" y="23" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">1.90 ms</text>
+    <rect x="250" y="26" width="16.0" height="10" rx="3" fill="#22d3ee"/>
+    <text x="273" y="35" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">1.85 ms · full-screen masked · 12,838 analytic lobes</text>
   </g>
 
-  <!-- Row 7: blit_ms (base 0.57ms -> 4.9px, w9 0.62ms -> 5.4px, w10 0.64ms -> 5.6px) -->
+  <!-- Row 6: vol_plumes_ms (base 1.44ms -> 12.5px, w10 1.84ms -> 15.9px, w11 1.57ms -> 13.6px) -->
+  <g transform="translate(0,366)">
+    <text x="236" y="18" text-anchor="end" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="600">VolPlumes (16-slot)</text>
+    <rect x="250" y="2" width="12.5" height="10" rx="3" fill="#475569"/>
+    <text x="269" y="11" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">1.44 ms</text>
+    <rect x="250" y="14" width="15.9" height="10" rx="3" fill="#8b5cf6"/>
+    <text x="272" y="23" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">1.84 ms</text>
+    <rect x="250" y="26" width="13.6" height="10" rx="3" fill="#22d3ee"/>
+    <text x="270" y="35" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">1.57 ms (split slots 10,11 + 14,15)</text>
+  </g>
+
+  <!-- Row 7: blit_ms (base 0.61ms -> 5.3px, w10 0.64ms -> 5.6px, w11 0.58ms -> 5.0px) -->
   <g transform="translate(0,416)">
     <text x="236" y="18" text-anchor="end" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="600">Blit / Present</text>
-    <rect x="250" y="2" width="4.9" height="10" rx="2" fill="#475569"/>
-    <text x="261" y="11" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">0.57 ms</text>
-    <rect x="250" y="14" width="5.4" height="10" rx="2" fill="#8b5cf6"/>
-    <text x="261" y="23" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">0.62 ms</text>
-    <rect x="250" y="26" width="5.6" height="10" rx="2" fill="#22d3ee"/>
-    <text x="262" y="35" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">0.64 ms</text>
+    <rect x="250" y="2" width="5.3" height="10" rx="2" fill="#475569"/>
+    <text x="262" y="11" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">0.61 ms</text>
+    <rect x="250" y="14" width="5.6" height="10" rx="2" fill="#8b5cf6"/>
+    <text x="262" y="23" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">0.64 ms</text>
+    <rect x="250" y="26" width="5.0" height="10" rx="2" fill="#22d3ee"/>
+    <text x="262" y="35" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">0.58 ms</text>
   </g>
 
   <!-- Footer union summary -->
   <rect x="34" y="494" width="1072" height="24" rx="6" fill="#0f172a"/>
   <text x="46" y="510" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">
-    <tspan fill="#10b981" font-weight="700">Wave 10 GPU union:</tspan>
-    base total_gpu_ms = 106.72 ms (vs 112.91 ms wall p50) · moon total_gpu_ms = 26.57 ms (vs 31.90 ms wall p50, min 30.31 ms, 3.54×) · light_count=1.
+    <tspan fill="#10b981" font-weight="700">Wave 11 GPU union:</tspan>
+    base total_gpu_ms = 99.73 ms (vs 108.53 ms wall p50) · moon total_gpu_ms = 19.91 ms (50.2 GPU FPS · vs 28.94 ms wall p50, min 27.47 ms, 3.75×) · light_count=1.
   </text>
 </svg>
