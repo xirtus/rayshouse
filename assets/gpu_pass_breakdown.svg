@@ -68,7 +68,7 @@
     <rect x="250" y="14" width="109.9" height="10" rx="3" fill="#8b5cf6"/>
     <text x="366" y="23" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">12.68 ms</text>
     <rect x="250" y="26" width="103.2" height="10" rx="3" fill="#22d3ee"/>
-    <text x="360" y="35" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">11.91 ms (Wave 10 target: &lt; 4 ms)</text>
+    <text x="360" y="35" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">11.91 ms (prep+guide+3×ReSTIR)</text>
   </g>
 
   <!-- Row 4: denoise_resolve -->
@@ -79,7 +79,7 @@
     <rect x="250" y="14" width="37.3" height="10" rx="3" fill="#8b5cf6"/>
     <text x="293" y="23" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">4.30 ms</text>
     <rect x="250" y="26" width="34.3" height="10" rx="3" fill="#22d3ee"/>
-    <text x="290" y="35" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">3.95 ms (3.13× faster)</text>
+    <text x="290" y="35" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">3.95 ms (cm+denoise+resolve+pack)</text>
   </g>
 
   <!-- Row 5: turbo_pt -->
@@ -89,13 +89,13 @@
     <rect x="250" y="14" width="16.2" height="10" rx="3" fill="#8b5cf6"/>
     <text x="273" y="23" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">1.87 ms</text>
     <rect x="250" y="26" width="15.8" height="10" rx="3" fill="#22d3ee"/>
-    <text x="273" y="35" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">1.82 ms · 0 SW-BVH2 nodes · 12,838 caustics</text>
+    <text x="273" y="35" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">1.82 ms · full-screen masked · 12,838 analytic lobes</text>
   </g>
 
   <!-- Honest footnote -->
   <rect x="34" y="394" width="1052" height="24" rx="6" fill="#0f172a"/>
   <text x="46" y="410" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">
     <tspan fill="#f59e0b" font-weight="700">TBDR overlap note:</tspan>
-    vol_plumes_ms (11.63 ms moonshot / 79.23 ms base) &amp; blit_ms (0.62 ms) omitted from bars because Metal TBDR overlaps quarter_pass with m3_gi/denoise; wall-clock p50 = 35.00 ms (min 31.30 ms) vs 115.35 ms base.
+    vol_plumes_ms (11.63 ms* / 79.23 ms*) &amp; blit_ms (0.62 ms) omitted: Metal TBDR overlaps quarter_pass; light_count=1 in W9; wall p50 = 35.00 ms vs 115.35 ms base.
   </text>
 </svg>

@@ -1,124 +1,122 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="RaysHouse — Soma-JEPA Guided Hardware Ray & Path Tracer" width="100%" />
+  <img src="assets/banner.svg" alt="RaysHouse — Honest Open Ray and Path Tracer Research" width="100%" />
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MPL--2.0-22d3ee?style=flat-square" alt="MPL-2.0 License" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MPL--2.0-10b981?style=flat-square" alt="MPL-2.0 License" /></a>
   <img src="https://img.shields.io/badge/Rust-pure--rust-f97316?style=flat-square&logo=rust&logoColor=white" alt="Pure Rust" />
-  <img src="https://img.shields.io/badge/wgpu-30.0%20%2F%20Metal%20RQ-8b5cf6?style=flat-square" alt="wgpu 30" />
-  <img src="https://img.shields.io/badge/1080p%20p50-35.0%20ms%20(3.30%C3%97)-10b981?style=flat-square" alt="35.0 ms 1080p" />
-  <img src="https://img.shields.io/badge/Soma%20GI-4.44%20ms%20(5.74%C3%97)-38bdf8?style=flat-square" alt="Soma GI 4.44 ms" />
-  <img src="https://img.shields.io/badge/HDR%20MAE-0.0179-34d399?style=flat-square" alt="HDR MAE 0.0179" />
-  <img src="https://img.shields.io/badge/Tests-135%2F135%20PASS-10b981?style=flat-square" alt="135/135 Tests" />
+  <img src="https://img.shields.io/badge/wgpu-30.0%20%2F%20Metal%20RQ-06b6d4?style=flat-square" alt="wgpu 30" />
+  <img src="https://img.shields.io/badge/Emerald%202--Light-37.3%20ms%20(2.41%C3%97)-10b981?style=flat-square" alt="37.3 ms 1080p 2-light" />
+  <img src="https://img.shields.io/badge/RTX%20x17%20PR%20785--25%20MB%20VRAM-22d3ee?style=flat-square" alt="PR 785 Merged -25 MB VRAM" />
+  <img src="https://img.shields.io/badge/Audit-HOLD__P0%20Transparent-f59e0b?style=flat-square" alt="Zero-Trust Gap Ledger" />
 </p>
 
 <p align="center">
-  <b>RaysHouse</b> is an open, <code>MPL-2.0</code> real-time ray &amp; path tracer in pure Rust + <code>wgpu</code> from <b>Foreplay</b> (<code>fp-engine</code>).<br/>
-  Instead of tracing brute-force indirect rays at every pixel, it pairs a <b>hoisted ¼-res Soma-JEPA holographic GI field</b> with <b>indirect hardware <code>wgpu_ray_query</code> TurboPT</b> on only the <code>6.18%</code> surprised pixels — eliminating the software BVH2 build and cutting full-frame <code>1080p</code> wall time from <b>115.35 ms → 35.00 ms</b> (<code>min 31.30 ms</code>, <b>3.30× faster</b>) on an <b>Apple M5 integrated GPU</b>.
+  <b>RaysHouse</b> is an open, <code>MPL-2.0</code> real-time ray &amp; path tracer research snapshot in pure Rust + <code>wgpu</code> from <b>Foreplay</b> (<code>fp-engine</code>).<br/>
+  We publish <b>wins, failures, rejected PRs, and gap audits side by side</b> — separating what actually passed strict same-picture gates on a real <b>NVIDIA RTX (<code>x17</code>)</b> from experimental <b>Apple M5 integrated GPU</b> prototypes.
 </p>
 
 ---
 
-## Live Wave 9 Render (`1920×1080`, Apple M5 Metal)
+## Live Emerald Beach v2 Render (`1920×1080`, `light_count = 2`, Apple M5 Metal)
 
 <p align="center">
-  <img src="assets/wave9_moonshot_1080p.png" alt="RaysHouse Wave 9 Moonshot 1080p — Fernbank plunge pool caustics, waterfall mist, rainbow spray, coastal sky" width="100%" />
-</p>
-
-### Animated Baseline ↔ Moonshot Wipe (Wave 9)
-
-<p align="center">
-  <img src="assets/rayshouse_wave9_wipe.gif" alt="Wave 9 Baseline vs Moonshot sliding wipe comparison" width="100%" />
+  <img src="assets/emerald_beach_moonshot_1080p.png" alt="RaysHouse Emerald Beach v2 Moonshot 1080p — 2-light golden-hour sky, curling turquoise waves, leaning coconut palm shadows, zero fireflies" width="100%" />
 </p>
 
 <p align="center">
-  <a href="assets/rayshouse_evolution_720p.mp4"><b>▶ Watch the full Wave 4 → Wave 9 Evolution Video (720p H.264 MP4)</b></a>
+  <img src="assets/emerald_beach_swash_palms_1080p.png" alt="RaysHouse Emerald Beach v2 Swash and Leaning Palms 1080p — razor-sharp ray-traced coconut palm trunk shadows across wet sand" width="100%" />
+</p>
+
+### Animated Baseline ↔ Moonshot Wipe (Emerald Beach v2)
+
+<p align="center">
+  <img src="assets/rayshouse_emerald_wipe.gif" alt="Emerald Beach v2 Baseline vs Moonshot cosine sliding wipe (960x540)" width="100%" />
+</p>
+
+<p align="center">
+  <a href="docs/scorecards/emerald_beach_v2_scorecard.json">Raw Emerald Beach v2 JSON Scorecard</a>
   &nbsp;·&nbsp;
-  <a href="docs/scorecards/wave9_ab_scorecard.json">Raw Wave 9 JSON Scorecard</a>
+  <a href="docs/GAP_LEDGER.md">Zero-Trust Gap Ledger (<code>HOLD_P0</code>)</a>
+  &nbsp;·&nbsp;
+  <a href="docs/PIXSOMA_MOONSHOT_BLUEPRINT.md">PixSoma Research Blueprint (<code>arXiv:2612.41443</code>)</a>
   &nbsp;·&nbsp;
   <a href="docs/soma_jepa_rayshouse_colab_bench.ipynb">Colab Benchmark Notebook</a>
 </p>
 
-> **What you are seeing:** `fernbank_m3_station3_plunge_pool_caustics` (`367,883` scene triangles, `39` draw items, `3` dynamic occluders, `1` analytic sun light) rendered end-to-end on Apple M5 Metal via `wgpu 30.0` hardware `ray_query` — **zero pre-rendered art, zero upscaling, `trace_scale = 1.0` (`1920×1080`).**
+> **What you are seeing:** `neptune_emerald_beach_cove_2light` (`320,552` triangles, `6` draw items, `139` coconut palms, `135` coastal shrubs, **`light_count = 2`**) rendered end-to-end on Apple M5 Metal via `wgpu 30.0` hardware `ray_query` — razor-sharp leaning palm shadows, golden-hour sky gradient, sparkling turquoise swash, **`hdr_max_abs = 1.94`, zero firefly crosses, zero NaNs**.
 
 ---
 
-## Headline Numbers (Apple M5 Metal, Real Hardware GPU Timestamps)
+## Verified on Real NVIDIA RTX (`x17`) vs. Apple M5 Research
 
-Every number below comes directly from [`docs/scorecards/wave9_ab_scorecard.json`](docs/scorecards/wave9_ab_scorecard.json) and `wgpu::QuerySet` hardware timestamps (`valid: true`).
+Not every M5 micro-win survives a strict like-for-like gate on a discrete RTX GPU. Here is the exact scorecard as of `2026-12-26`:
 
-| Metric | Wave 9 Baseline | Wave 9 Moonshot | Delta |
-|---|---:|---:|---:|
-| **Wall Frame Time `p50` (1080p)** | `115.35 ms` | **`35.00 ms`** (`min 31.30 ms`, `p95 37.57 ms`) | **`3.30×` faster** |
-| **M3 GI Pass (replaced)** | `84.29 ms` | **`0.00 ms`** | Replaced by Soma + TurboPT |
-| **Soma `MultiResHoloGrid16K` v2** | `0.00 ms` | **`4.44 ms`** (down from `25.49 ms` in Wave 8) | **`5.74×` faster** |
-| **HW `wgpu_ray_query` TurboPT** | `0.00 ms` | **`1.82 ms`** (`0` SW-BVH2 nodes built!) | **`93.82%` ray skip** |
-| **Denoise + Resolve** | `12.37 ms` | **`3.95 ms`** | **`3.13×` faster** |
-| **M1/M2 Direct DI** | `19.27 ms` | **`11.91 ms`** | **`1.62×` faster** |
-| **Blit / Tonemap** | `0.68 ms` | **`0.62 ms`** | `1.10×` |
-| **Refracted Caustic Hits** | `0` | **`12,838`** | Live dielectric IOR |
-| **Surprised Pixels Traced** | `2,073,600` | **`128,071`** (`1,945,529` skipped) | `209,388` rays total |
-| **Linear HDR Error (`MAE` / `RMSE`)** | ref | **`0.01792` / `0.04323`** | `max_abs = 4.09` (`8.8×` ↓ vs W7) |
-| **Mean Scene Luma** | `0.1996` | **`0.2007`** (`non_finite = 0`) | **`+0.55%`** |
-| **Unit / GPU Tests** | — | **`135 passed, 0 failed, 1 ignored`** | `check_rayshouse_wiring: PASS` |
+| Status | Item / Track | Hardware | Measured Result | Verdict |
+|---|---|---|---|---|
+| **MERGED** | [**`PR 785`**](https://github.com/xirtus/Foreplay/pull/785) `PackedPrevSurface16` (`v662`) | **NVIDIA RTX (`x17`)** | Same picture (**`0.0011`** vs `0.0015` run-to-run noise floor), save pass **`0.18 → 0.12 ms`**, **`-25 MB` VRAM @ `1080p`** | **Merged to `foreplay` `master`** |
+| **REJECTED / PARKED** | `PR 741` Early/future light (`v670`) | **NVIDIA RTX (`x17`)** | `28.76 → 53.67 ms` @ `1080p` (**`+87%` slower**); `16.20 → 31.24 ms` @ `720p`; GPU RT `22.64 → 42.03 ms` | Draft parked (per-pixel history alone `+4%`, `30.07 ms`) |
+| **REJECTED / PARKED** | Wave 7 `1-bit` trainer & looped denoiser | **NVIDIA RTX (`x17`)** | `0.07 ms` (trainer) / `0.26 ms` (denoiser) on x17 | Negligible ceiling on discrete RTX |
+| **NOT LIKE-FOR-LIKE** | `Soma` cache (`94%` skip, bounce off) | **NVIDIA RTX (`x17`)** | **`~14%` pixel diff (`~50×` over master's same-picture gate)** | Cannot claim drop-in parity; research path only |
+| **RESEARCH (M5)** | `Emerald Beach v2` (`light_count = 2`) | **Apple M5 Metal** | Wall `p50`: `89.95 → 37.35 ms` (**`2.41×`**), `min 33.63 ms`, `hdr_mae 0.0413`, `max_abs 1.94`, `non_finite = 0` | Restores 2-light mode cleanly (zero fireflies!) |
+| **UNDERWAY (HIGH-EV)** | Persistent fixed GPU bindings (`handle_table`) | **NVIDIA RTX (`x17`)** | Targets **`~1.5 ms`/frame CPU overhead** | Next high-EV x17 test |
+| **UNDERWAY (HIGH-EV)** | Ray fault ring → async SSD-to-VRAM loader | **x17 / M5** | Demand-paged world geometry (`sasos_world_slab`) | In design |
+| **UNDERWAY (HIGH-EV)** | True transmissive `sms_caustics` on `reference_pt` | **CPU / RTX** | Real refracted shadow rays + glass-ball oracle | Replaces analytic lobe |
+| **UNDERWAY (RESEARCH)** | [**`PixSoma`**](docs/PIXSOMA_MOONSHOT_BLUEPRINT.md) (`arXiv:2612.41443`) | **Colab → WGSL** | VAE-free residual lighting decoder (`~60k–250k` params, `< 500 KB`, `<= 1.2 ms` target) | Falsify on Colab before Rust shaders |
 
-> **Honest measurement note on `vol_plumes_ms`:** Wave 9 wired `VolumetricPlumeCompositor::encode_composite_timed` to timestamp slots `10/11`, reporting `11.63 ms` (moonshot) and `79.23 ms` (baseline). Because Metal TBDR overlaps the `quarter_pass` with surrounding `m3_gi` / `denoise` compute work, those two raw spans include overlapped work — and the naive `total_gpu_ms` sum fallback in the JSON (`195.84 ms` base / `34.37 ms` moonshot) double-counts that overlap on baseline. Always trust the **wall-clock `p50`** (`115.35 → 35.00 ms`, `3.30×`) for end-to-end frame time until Wave 10 isolates `vol_plumes` into a non-overlapping timestamp boundary.
+---
+
+## Emerald Beach v2 Scorecard (Apple M5 Metal, `1920×1080`, `light_count = 2`)
+
+Every figure below comes directly from [`docs/scorecards/emerald_beach_v2_scorecard.json`](docs/scorecards/emerald_beach_v2_scorecard.json):
+
+| Metric | Baseline | Moonshot (Soma + HW RQ TurboPT) | Delta / Note |
+|---|---:|---:|---|
+| **Wall Frame Time `p50`** | `89.95 ms` | **`37.35 ms`** (`min 33.63 ms`, `p95 38.43 ms`) | **`2.41×` faster** |
+| **Scene Complexity** | `320,552` tris | `320,552` tris (`6` draw items, `139` palms, `135` shrubs) | **`light_count = 2`** (restored!) |
+| **HW `wgpu_ray_query` TurboPT** | — | **`3.24 ms`** (`0` SW-BVH2 nodes built) | **Full-screen masked dispatch** (`91.23%` skip) |
+| **Traced / Skipped Pixels** | — | `181,788` traced / `1,891,812` skipped | `2,073,600` total @ `1080p` |
+| **Soma `MultiResHoloGrid16K` v2** | — | **`4.81 ms`** | ¼-res Stage 1 + full-res Stage 2 |
+| **`m1_m2_ms` (prep + guide + ReSTIR)** | — | `15.10 ms` | Includes prep, guide, `cm_eval`, ReSTIR |
+| **`denoise_resolve_ms`** | — | `5.12 ms` | Includes `cm_shade`, denoise, resolve, pack |
+| **`blit_ms`** | — | `0.64 ms` | Copy / present pass |
+| **Linear HDR Error (`MAE` / `RMSE`)** | ref | `0.04132` / `0.06698` | **`max_abs = 1.94`** (zero firefly crosses!) |
+| **Mean / Max Luma** | `0.3020` / `0.8421` | `0.2788` / `1.7727` (`-7.7%` mean) | `non_finite = 0` on both arms |
 
 <p align="center">
-  <img src="assets/gpu_pass_breakdown.svg" alt="Apple M5 Metal Hardware GPU Pass Timings — Wave 9 vs Wave 8 vs Baseline" width="100%" />
+  <img src="assets/emerald_beach_diff_x8_1080p.png" alt="Emerald Beach v2 8x amplified HDR difference — black sky (zero diff), tight palm canopy, warm diff along shallow swash and wave crests" width="100%" />
 </p>
 
-<p align="center">
-  <img src="assets/progression_chart.svg" alt="RaysHouse Wave 4 to Wave 9 Progression — Wall p50, HDR MAE, Caustic Hits" width="100%" />
-</p>
+<sub><b>Reading the `8×` HDR diff:</b> Sky is pure black (`0` diff), palm canopies are tight blue, and most residual energy sits in the shallow swash / breaking wave crests where Moonshot alters grazing water brightness (`hdr_mae = 0.0413`, `max_abs = 1.94`, `non_finite = 0`).</sub>
 
 ---
 
-## Wave-by-Wave Evolution (All Real Scorecards)
+## Brutal Honesty: Every `FALSE_CLAIM` Fixed (Zero-Trust Audit)
 
-| Wave | Headline Change | Base `p50` | Moon `p50` (`min`) | Speedup | `HDR MAE` | `max_abs` | Caustics | SW-BVH2 Nodes | Scene Tris |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| [**W4**](docs/scorecards/wave4_ab_scorecard.json) | `VolumetricPlume64` waterfall mist, rainbow spray & flame coord fix | `118.58 ms` | `54.48 ms` (`51.73`) | `2.18×` | `0.03263` | `35.84` | `0` | `40,033` | `65,536`* |
-| [**W5b**](docs/scorecards/wave5b_ab_scorecard.json) | Kintsugi fix for voxel hash blotches + sparse ratio mod + sky early-out | `133.00 ms` | `63.38 ms` (`58.87`) | `2.10×` | `0.03153` | `35.84` | `0` | `40,033` | `65,536`* |
-| [**W6**](docs/scorecards/wave6_ab_scorecard.json) | Lifted `TurboPT` cap `65.5k → 524k` (100% scene tris) + fused encoder | `150.42 ms` | `70.92 ms` (`62.83`) | `2.12×` | `0.03141` | `35.84` | `0` | `233,319` | `367,883` |
-| [**W7**](docs/scorecards/wave7_ab_scorecard.json) | Fixed double-counted ambient & dielectric IOR `0.0` (first caustics!) | `136.27 ms` | `74.16 ms` (`64.76`) | `1.84×` | `0.02117` | `35.77` | `5,948` | `233,319` | `367,883` |
-| [**W8**](docs/scorecards/wave8_ab_scorecard.json) | Real `wgpu::QuerySet`, HW `ray_query` TurboPT (killed 60.4 MB SW-BVH2), ¼-res plumes, coastal sky, killed `+` fireflies | `106.40 ms` | `52.89 ms` (`51.71`) | `2.01×` | `0.01802` | `6.11` | `12,840` | **`0`** | `318,779`† |
-| [**W9**](docs/scorecards/wave9_ab_scorecard.json) | **2-stage hoisted ¼-res Soma (`25.49 → 4.44 ms`)** + `chosen_phat` clamp + timed plumes | `115.35 ms` | **`35.00 ms`** (`31.30`) | **`3.30×`** | **`0.01792`** | **`4.09`** | **`12,838`** | **`0`** | `318,779`† |
+Our independent zero-trust audit ([`docs/GAP_LEDGER.md`](docs/GAP_LEDGER.md), verdict: **`HOLD_P0`**) caught inaccurate wording and hidden caveats in earlier README revisions. Every single one is corrected here verbatim:
 
-<sub>*Wave 4/5b TurboPT capped at `65,536` triangles out of `367,883` scene triangles. †Wave 8/9 HW `ray_query` TLAS excludes non-raytraced plume/sky draw items (`318,779` raytraced tris out of `367,883` scene tris).</sub>
-
----
-
-## Pipeline Architecture (Wave 9 Live Path)
-
-```mermaid
-flowchart LR
-    G["Raster G-Buffer<br/>1920×1080 · 367.9k tris"] --> M1["M1 / M2 Direct DI<br/>11.91 ms · chosen_phat clamp"]
-    M1 --> S1["Soma Stage 1 (¼-res 480×270)<br/>MultiResHoloGrid16K v2<br/>hoisted wg_cells / wg_meta"]
-    S1 --> S2["Soma Stage 2 (Full-res)<br/>zero wg_grid loads<br/>total Soma: 4.44 ms (5.74×)"]
-    S2 -->|"6.18% surprised px<br/>128,071 / 2,073,600"| PT["Indirect HW TurboPT<br/>wgpu_ray_query · 0 SW-BVH2<br/>1.82 ms · 12,838 caustics"]
-    S2 -->|"93.82% skipped px"| DN["Fused Temporal + Spatial<br/>Denoise & Resolve<br/>3.95 ms"]
-    PT --> DN
-    DN --> VP["¼-res VolumetricPlume64<br/>bilateral upsample<br/>(mist · rainbow · flame)"]
-    VP --> BL["Coastal Sky + HDR Blit<br/>0.62 ms → Linear / sRGB"]
-```
-
-### Core Innovations in This Snapshot
-- **2-Stage Hoisted ¼-Res Soma GI (`soma_ms: 25.49 → 4.44 ms`):** Stage 1 evaluates the multi-resolution holographic irradiance grid (`MultiResHoloGrid16K` v2) once per `4×4` tile into shared `wg_cells[8]`/`wg_meta[6]` with a shared trilinear hash across `GI_Y`/`Co`/`Cg`. Stage 2 performs full-res application with zero `wg_grid` loads or trilinear loops.
-- **Indirect HW `wgpu_ray_query` TurboPT (`1.82 ms`, `0` SW-BVH2 nodes):** Compacts only the `6.18%` surprised pixels into indirect dispatch workgroups and traces straight through Metal's hardware `rq_tlas` acceleration structure — eliminating Wave 7's `60.4 MB` software BVH2 rebuild and unlocking `12,838` live refracted caustic hits.
-- **Causal MatSynth + Gaussian Relief (`causal_matsynth/`):** Live GPU-evaluated radiative feedback & physically coupled material response cards.
-- **Zero-Trust Wiring Honesty Gate (`scripts/check_rayshouse_wiring.py --strict`):** Static call-graph audit separating real `LIVE_GPU` dispatches from `CPU_FEED` structs, `BACKEND_OR_EXT`, and standalone `WRAPPER_ONLY` research modules — flagging `let _ = CONST;` theater and per-binding `1080p`/`4K` `128 MiB` storage walls.
-
----
-
-## Visual-Proof Kintsugi Gallery (Bugs We Caught & Killed)
-
-We publish our failures alongside our wins because real engineering kills regressions visibly:
-
-| Wave 5: Caught Voxel Hash Blotches | Wave 7 `8×` HDR Diff (Ambient + `+` Fireflies) | Wave 9 `8×` HDR Diff (Clean & Tight!) |
-|---|---|---|
-| <img src="assets/wave5_caught_blotches_1080p.png" alt="Wave 5 voxel hash collision blotches caught by visual inspection" width="100%" /> | <img src="assets/wave7_diff_x8_1080p.png" alt="Wave 7 8x HDR diff showing old max_abs 35.77 firefly crosses" width="100%" /> | <img src="assets/wave9_diff_x8_1080p.png" alt="Wave 9 8x HDR diff showing clean MAE 0.01792 and max_abs 4.09" width="100%" /> |
-| <sub>Hash collisions + double `vis_weight` created severe blotches. Fixed in W5b via `MULTI_RES_V2_CELL_SIZES_M` & sparse ratio modulation.</sub> | <sub>`MAE 0.02117`, `max_abs 35.77`: unguarded `chosen_phat` point light caused white `+` firefly crosses on dry terrain.</sub> | <sub>`MAE 0.01792`, `max_abs 4.09` (**8.8×** ↓ vs W7): coastal sky gradient, `chosen_phat > 1e-4` clamp, clean foam edge.</sub> |
+1. **HW `wgpu_ray_query` TurboPT is NOT indirect-compacted.**
+   The hardware `ray_query` path (`pipeline.rs:9654`) runs a **full-screen masked dispatch** (`tw.div_ceil(8) × th.div_ceil(8)`) with per-pixel early-out. Indirect workgroup compaction runs **only** on the SW-BVH2 fallback (`!use_hw_rq`). What *is* verified: `bvh_node_count == 0` on HW RQ GPUs.
+2. **Wave 4–7 ran `light_count: 2`, while Wave 8–9 silently dropped to `light_count: 1`.**
+   Earlier claims attributing Wave 7→9 `max_abs` dropping `35.77 → 4.09` solely to the `chosen_phat` clamp were wrong — the campfire point light had been dropped (`baseline.max_luma` fell from `101.94` to `2.57`). **Emerald Beach v2 restores `light_count: 2` cleanly (`hdr_max_abs = 1.94`, `non_finite = 0`, zero firefly crosses).**
+3. **`318,779` triangles is `mesh_by_hash` deduplication.**
+   In Wave 8–9, `318,779` vs `367,883` comes from deduplicating shared meshes by hash (`pipeline.rs:5552-5584`), **not** from excluding plume/sky draw items (plumes are `VolumetricPlume64` structs, not draw items).
+4. **It is NOT "zero upscaling".**
+   While `trace_scale = 1.0` at `1080p`, both **Soma Stage 1** and **`VolumetricPlume64`** evaluate at **¼-res (`480×270`) with bilateral upsampling**.
+5. **Wave 9 `caustic_hits` (`12,838`) is an analytic 1-bounce lobe — NOT refracted seabed rays.**
+   The shader evaluates `pow(dot(refract_dir, l_dir), 6.0)` at the water surface hit without casting secondary refracted rays to the pool floor. True transmissive `sms_caustics` on `reference_pt` is a separate upcoming task.
+6. **`causal_matsynth` is inactive in Wave 9 `run_arm`.**
+   It is wired on `LIVE_GPU`, but `set_causal_matsynth_scene` is never called during Wave 9 benchmark runs.
+7. **`sms_caustics` & `gpu_hploc` (`ploc_sah`) are post-arm synthetic micro-benches.**
+   Those scorecard numbers (`4,096` tris / `64` px) run after the frame loop and are **not** executed inside `pipeline.rs`.
+8. **GPU timer labels in Wave 9 are coarse / overlapped.**
+   - `m1_m2_ms` (`11.91 ms`) wraps `rh_prep_guide_pass` + `cm_eval` + `rh_guide_pass` + 3 ReSTIR passes (`m2_init`/`vis`/`spatial`) + splats.
+   - `denoise_resolve_ms` (`3.95 ms`) wraps `cm_shade` + denoiser + `resolve_hdr` + `cm_feedback` + `pack_prev_surf`.
+   - `vol_plumes_ms` (`11.63 ms` / `79.23 ms`) spans Metal TBDR-overlapped work (`baseline` sum `195.84 ms` vs `115.35 ms` wall). Always trust wall-clock `p50` for end-to-end time.
+9. **No real UE 5.8/5.9 oracle pack exists yet.**
+   The `12.50 ms` UE 5.9 target literal in `rays_house_gate.rs` is a hardcoded constant — not a matched-scene Windows oracle capture.
+10. **Storage buffer limit pressure.**
+    `RaysHouseSurface` (`64 B/px` = `126.6 MiB` @ `1080p`) sits at `98.9%` of WebGPU/Metal's `128 MiB` per-binding wall, and `7` buffers exceed `128 MiB` at native `4K`. `PR 785` already cut `-25 MB` VRAM on `PackedPrevSurface16` on `x17`.
 
 ---
 
@@ -131,9 +129,53 @@ Exact output of [`scripts/check_rayshouse_wiring.py --strict`](scripts/check_ray
 | **`LIVE_GPU`** | `pipeline`, `denoiser`, `pathtracing_turbo`, `causal_matsynth`, `light_tree`, `haar_nrc`, `volumetric_plumes`, `handle_table` | `30,828` (**`49.8%`**) | Dispatched every frame inside `execute_pre_tonemap` on hardware GPU. |
 | **`CPU_FEED`** | `backend`, `soma_jepa_causal`, `soma_hologram_rt`, `sasos_world_slab`, `scene_contract` | `19,755` (**`31.9%`**) | Live host-side structs, bakers, and scene contracts feeding the GPU frame. |
 | **`BACKEND_OR_EXT`** | `gpu_hploc`, `sms_caustics`, `reference_pt` | `4,456` (**`7.2%`**) | Used by `backend.rs` / `foreplay-player` reference & BVH/caustic paths. |
-| **`WRAPPER_ONLY`** | `soma_fwht_kivi`, `soma_had8_nrc`, `soma_looped_cfg_denoise`, `soma_procrustes_delta`, `soma_xnor_cull` | `6,892` (**`11.1%`**) | **Standalone Metal-verified prototypes NOT yet wired into the main frame.** Disclosed honestly as a warning until Wave 10 wires or quarantines them. |
+| **`WRAPPER_ONLY`** | `soma_fwht_kivi`, `soma_had8_nrc`, `soma_looped_cfg_denoise`, `soma_procrustes_delta`, `soma_xnor_cull` | `6,892` (**`11.1%`**) | **Standalone Metal-verified prototypes NOT yet wired into the main frame.** |
 
-**Full disclosure on `WRAPPER_ONLY` prototypes:** Each of the 5 modules (`FWHT-64` temporal compression, `1.00-bit` `Had8-ZO` NRC basis, `K=3` looped CFG denoiser, `SO(8)` Procrustes `5.5 B/px` delta tiles, and `1-bit XNOR-POPCNT` pre-filter) compiles and passes its own Metal parity / math unit tests, but **does not yet contribute to the Wave 9 `35.0 ms` frame time above**.
+---
+
+<details>
+<summary><b>Historical Wave 4–9 Archive (Primitive Waterfall Test Scene — click to expand)</b></summary>
+
+<br/>
+
+Earlier waves (`W4`–`W9`) benchmarked a primitive waterfall proving ground (`fernbank_m3_station3_plunge_pool_caustics`). It helped catch voxel hash blotches and fireflies, but had a flat cyan pool, sawtooth shoreline, and dropped from `light_count: 2` (`W4`–`W7`) to `light_count: 1` (`W8`–`W9`). It has been superseded as the hero showcase by **Emerald Beach v2**.
+
+<p align="center">
+  <img src="assets/wave9_moonshot_1080p.png" alt="Historical Wave 9 primitive waterfall moonshot 1080p" width="100%" />
+</p>
+
+<p align="center">
+  <img src="assets/rayshouse_wave9_wipe.gif" alt="Historical Wave 9 Baseline vs Moonshot wipe" width="100%" />
+</p>
+
+<p align="center">
+  <a href="assets/rayshouse_evolution_720p.mp4"><b>▶ Historical Wave 4 → Wave 9 Evolution Video (720p MP4)</b></a>
+</p>
+
+<p align="center">
+  <img src="assets/gpu_pass_breakdown.svg" alt="Historical Wave 9 vs Wave 8 vs Baseline GPU Pass Timings" width="100%" />
+</p>
+
+<p align="center">
+  <img src="assets/progression_chart.svg" alt="Historical Wave 4 to Wave 9 Progression" width="100%" />
+</p>
+
+| Wave | Lights | Change | Base `p50` | Moon `p50` (`min`) | Speedup | `HDR MAE` | `max_abs` | Analytic Lobes | SW-BVH2 Nodes | Tris |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| [**W4**](docs/scorecards/wave4_ab_scorecard.json) | `2` | `VolumetricPlume64` mist, rainbow spray & flame coord fix | `118.58 ms` | `54.48 ms` (`51.73`) | `2.18×` | `0.03263` | `35.84` | `0` | `40,033` | `65,536`* |
+| [**W5b**](docs/scorecards/wave5b_ab_scorecard.json) | `2` | Fixed voxel hash blotches + sparse ratio mod + sky early-out | `133.00 ms` | `63.38 ms` (`58.87`) | `2.10×` | `0.03153` | `35.84` | `0` | `40,033` | `65,536`* |
+| [**W6**](docs/scorecards/wave6_ab_scorecard.json) | `2` | Lifted `TurboPT` cap `65.5k → 524k` + fused encoder | `150.42 ms` | `70.92 ms` (`62.83`) | `2.12×` | `0.03141` | `35.84` | `0` | `233,319` | `367,883` |
+| [**W7**](docs/scorecards/wave7_ab_scorecard.json) | `2` | Fixed double-counted ambient & dielectric IOR `0.0` | `136.27 ms` | `74.16 ms` (`64.76`) | `1.84×` | `0.02117` | `35.77` | `5,948` | `233,319` | `367,883` |
+| [**W8**](docs/scorecards/wave8_ab_scorecard.json) | **`1`**† | Real `wgpu::QuerySet`, HW `ray_query` TurboPT, ¼-res plumes | `106.40 ms` | `52.89 ms` (`51.71`) | `2.01×` | `0.01802` | `6.11` | `12,840` | **`0`** | `318,779`‡ |
+| [**W9**](docs/scorecards/wave9_ab_scorecard.json) | **`1`**† | 2-stage hoisted ¼-res Soma (`25.49 → 4.44 ms`) + `chosen_phat` clamp | `115.35 ms` | `35.00 ms` (`31.30`) | `3.30×` | `0.01792` | `4.09` | `12,838` | **`0`** | `318,779`‡ |
+
+<sub>*Wave 4/5b TurboPT capped at `65,536` triangles. †Wave 8/9 silently dropped campfire point light (`light_count: 2 → 1`). ‡`318,779` is unique mesh triangles after `mesh_by_hash` deduplication (not excluded plume/sky draw items).</sub>
+
+| Wave 5: Caught Voxel Hash Blotches | Wave 7 `8×` HDR Diff (`light_count: 2`, fireflies) | Wave 9 `8×` HDR Diff (`light_count: 1`) |
+|---|---|---|
+| <img src="assets/wave5_caught_blotches_1080p.png" alt="Wave 5 voxel hash collision blotches" width="100%" /> | <img src="assets/wave7_diff_x8_1080p.png" alt="Wave 7 8x HDR diff showing old max_abs 35.77 firefly crosses" width="100%" /> | <img src="assets/wave9_diff_x8_1080p.png" alt="Wave 9 8x HDR diff" width="100%" /> |
+
+</details>
 
 ---
 
@@ -144,47 +186,42 @@ This repository is the clean, **`MPL-2.0`** public snapshot of `crates/foreplay-
 ```text
 rayshouse/
 ├── assets/
-│   ├── banner.svg                        # Hero banner
-│   ├── gpu_pass_breakdown.svg            # Wave 8 vs Wave 9 vs Baseline GPU timings
-│   ├── progression_chart.svg             # Wave 4 → Wave 9 wall p50, MAE & caustics
-│   ├── wave9_moonshot_1080p.png          # Live 1080p Moonshot render
-│   ├── wave9_baseline_1080p.png          # Live 1080p Baseline render
-│   ├── wave9_diff_x8_1080p.png           # 8× amplified HDR diff (W9)
-│   ├── wave7_diff_x8_1080p.png           # 8× amplified HDR diff (W7, pre-firefly fix)
-│   ├── wave5_caught_blotches_1080p.png   # Caught voxel hash-collision bug (W5)
-│   ├── rayshouse_wave9_wipe.gif          # 960×540 cosine slider wipe (Baseline ↔ Moonshot)
-│   └── rayshouse_evolution_720p.mp4      # H.264 evolution video (W4 → W9)
+│   ├── banner.svg                          # Hero banner
+│   ├── emerald_beach_moonshot_1080p.png    # Emerald Beach v2 hero (2-light, M5 Metal)
+│   ├── emerald_beach_swash_palms_1080p.png # Leaning palm shadows & swash close-up
+│   ├── emerald_beach_baseline_1080p.png    # Emerald Beach v2 baseline
+│   ├── emerald_beach_diff_x8_1080p.png     # 8× amplified HDR diff (Emerald Beach v2)
+│   ├── rayshouse_emerald_wipe.gif          # 960×540 cosine slider wipe (Emerald v2)
+│   ├── gpu_pass_breakdown.svg              # Historical Wave 9 GPU timings
+│   ├── progression_chart.svg               # Historical Wave 4 → 9 progression
+│   ├── wave{5,7,9}_*.png                   # Historical waterfall archive captures
+│   ├── rayshouse_wave9_wipe.gif            # Historical waterfall wipe
+│   └── rayshouse_evolution_720p.mp4        # Historical waterfall evolution video
 ├── docs/
-│   ├── scorecards/wave{4,5b,6,7,8,9}_ab_scorecard.json
-│   ├── VALUE_LEDGER.md                   # Wave 9 receipt & Wave 10 EV targets
-│   ├── MOONSHOT_BLUEPRINT.md             # Wave 8 74ms → <8ms engineering cut plan
+│   ├── GAP_LEDGER.md                       # Zero-trust audit + real x17 RTX receipts
+│   ├── PIXSOMA_MOONSHOT_BLUEPRINT.md       # VAE-free residual neural renderer plan
+│   ├── MOONSHOT_BLUEPRINT.md               # Wave 8 cut plan
+│   ├── VALUE_LEDGER.md                     # Wave 9 receipt
+│   ├── scorecards/
+│   │   ├── emerald_beach_v2_scorecard.json # Emerald Beach v2 (light_count = 2)
+│   │   └── wave{4,5b,6,7,8,9}_ab_scorecard.json
 │   ├── soma_jepa_rayshouse_colab_bench.ipynb
-│   └── soma_jepa_rayshouse_colab_bench.py
+│   └── soma_jepa_rayshouse_colab_bench.py  # SPDX-License-Identifier: MPL-2.0
 ├── scripts/
-│   └── check_rayshouse_wiring.py         # Real call-graph honesty & 1080p/4K wall auditor
-├── src/rays_house/                       # Complete MPL-2.0 Rust + WGSL snapshot (21 modules)
-├── LICENSE                               # Mozilla Public License 2.0
+│   └── check_rayshouse_wiring.py           # Real call-graph honesty & 1080p/4K wall auditor
+├── src/rays_house/                         # Complete MPL-2.0 Rust + WGSL snapshot (21 modules)
+├── LICENSE                                 # Mozilla Public License 2.0
 └── README.md
 ```
 
-### Quick Audit (No Rust Toolchain Needed)
-Inspect the wiring honesty gate or run the standalone Python/Colab Soma-JEPA benchmark:
+### Quick Local Run (No Rust Toolchain Needed)
 ```bash
-# Run the Colab / PyTorch Soma-JEPA benchmark locally
+# Run the standalone Soma-JEPA Python/Colab benchmark
 python3 docs/soma_jepa_rayshouse_colab_bench.py
 
 # Or run the wiring audit inside a full fp-engine checkout
 python3 scripts/check_rayshouse_wiring.py --strict
 ```
-
----
-
-## Wave 10 Roadmap (`35.0 ms → ~12–16 ms` @ `1080p`, then Native `4K`)
-
-1. **Crush `m1_m2_ms` (`11.91 ms → < 4 ms`):** Fuse single-light `m2_init → m2_vis → m2_spatial` into 1 kernel instead of 3 full-res VRAM round-trips.
-2. **Isolate & tile-cull `vol_plumes`:** Separate timestamp boundaries from Metal TBDR overlap and skip pixels outside the 9 projected plume AABBs (or fuse upsample into `blit`).
-3. **Wire or quarantine the 5 `WRAPPER_ONLY` modules (`6,892 LOC`):** Bring `WRAPPER_ONLY = 0`, integrating `ProcrustesDeltaTile44` (`5.5 B/px`) + `FWHT-64` (`6.5 B/px`) to clear the `4K` `128 MiB` per-binding storage wall.
-4. **Full `1080p` → `4K` binding diet:** Shrink `RaysHouseSurface` (`64 B/px` = `126.6 MiB` @ `1080p` / `506.2 MiB` @ `4K`), `DenoiserPixelInput` (`48 B/px`), and `CausalSurfaceEvalAux` (`48 B/px`) below `128 MiB` at native `4K`.
 
 ---
 
