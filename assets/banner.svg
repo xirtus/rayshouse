@@ -75,7 +75,7 @@
   <g transform="translate(64,264)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
     <rect x="0" y="0" width="174" height="46" rx="9" fill="#0f172a" fill-opacity="0.85" stroke="#1e293b"/>
     <text x="14" y="19" fill="#64748b" font-size="10" letter-spacing="0.7">EMERALD 1080P P50</text>
-    <text x="14" y="37" fill="#34d399" font-size="16" font-weight="700">37.3 ms <tspan fill="#10b981" font-size="12">2.41×</tspan></text>
+    <text x="14" y="37" fill="#34d399" font-size="16" font-weight="700">30.0 ms <tspan fill="#10b981" font-size="12">2.70×</tspan></text>
 
     <rect x="186" y="0" width="166" height="46" rx="9" fill="#0f172a" fill-opacity="0.85" stroke="#1e293b"/>
     <text x="200" y="19" fill="#64748b" font-size="10" letter-spacing="0.7">2-LIGHT FIREFLIES</text>
