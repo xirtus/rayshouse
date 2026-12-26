@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 430" width="1120" height="430" role="img" aria-label="Apple M5 Hardware GPU Pass Timings — Wave 9 vs Wave 8 vs Baseline">
+  <rect width="1120" height="430" rx="14" fill="#0b1120" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="34" y="42" fill="#f8fafc" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700">Apple M5 Metal — Hardware GPU Pass Timings (wgpu::QuerySet)</text>
+  <text x="34" y="64" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">1920×1080 · fernbank_m3_station3_plunge_pool_caustics · 367,883 scene tris · real GPU timestamps</text>
+
+  <!-- Legend -->
+  <g transform="translate(690,32)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#cbd5e1">
+    <rect x="0" y="0" width="12" height="12" rx="3" fill="#475569"/>
+    <text x="18" y="10.5">Wave 9 Baseline</text>
+    <rect x="148" y="0" width="12" height="12" rx="3" fill="#8b5cf6"/>
+    <text x="166" y="10.5">Wave 8 Moonshot</text>
+    <rect x="292" y="0" width="12" height="12" rx="3" fill="#22d3ee"/>
+    <text x="310" y="10.5">Wave 9 Moonshot</text>
+  </g>
+
+  <!-- Gridlines (x=250 to x=1030 => 780px = 90ms => 8.6667 px/ms) -->
+  <g stroke="#1e293b" stroke-width="1" stroke-dasharray="3,4">
+    <line x1="250" y1="88" x2="250" y2="365"/>
+    <line x1="336.7" y1="88" x2="336.7" y2="365"/>
+    <line x1="423.3" y1="88" x2="423.3" y2="365"/>
+    <line x1="510" y1="88" x2="510" y2="365"/>
+    <line x1="596.7" y1="88" x2="596.7" y2="365"/>
+    <line x1="683.3" y1="88" x2="683.3" y2="365"/>
+    <line x1="770" y1="88" x2="770" y2="365"/>
+    <line x1="856.7" y1="88" x2="856.7" y2="365"/>
+    <line x1="943.3" y1="88" x2="943.3" y2="365"/>
+    <line x1="1030" y1="88" x2="1030" y2="365"/>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#64748b" text-anchor="middle">
+    <text x="250" y="384">0 ms</text>
+    <text x="336.7" y="384">10</text>
+    <text x="423.3" y="384">20</text>
+    <text x="510" y="384">30</text>
+    <text x="596.7" y="384">40</text>
+    <text x="683.3" y="384">50</text>
+    <text x="770" y="384">60</text>
+    <text x="856.7" y="384">70</text>
+    <text x="943.3" y="384">80</text>
+    <text x="1030" y="384">90 ms</text>
+  </g>
+
+  <!-- Row 1: m3_gi -->
+  <g transform="translate(0,96)">
+    <text x="236" y="18" text-anchor="end" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="600">M3 GI (Replaced)</text>
+    <rect x="250" y="2" width="730.5" height="10" rx="3" fill="#475569"/>
+    <text x="987" y="11" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">84.29 ms</text>
+    <rect x="250" y="14" width="2" height="10" rx="1" fill="#8b5cf6"/>
+    <rect x="250" y="26" width="2" height="10" rx="1" fill="#22d3ee"/>
+    <text x="258" y="35" fill="#10b981" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">0.00 ms (replaced by Soma + TurboPT)</text>
+  </g>
+
+  <!-- Row 2: soma_ms -->
+  <g transform="translate(0,148)">
+    <text x="236" y="18" text-anchor="end" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="600">Soma HoloGrid v2</text>
+    <rect x="250" y="2" width="2" height="10" rx="1" fill="#475569"/>
+    <rect x="250" y="14" width="220.9" height="10" rx="3" fill="#8b5cf6"/>
+    <text x="477" y="23" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">25.49 ms</text>
+    <rect x="250" y="26" width="38.5" height="10" rx="3" fill="#22d3ee"/>
+    <text x="295" y="35" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">4.44 ms (5.74× faster · ¼-res hoisted)</text>
+  </g>
+
+  <!-- Row 3: m1_m2 -->
+  <g transform="translate(0,200)">
+    <text x="236" y="18" text-anchor="end" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="600">M1/M2 Direct DI</text>
+    <rect x="250" y="2" width="167.0" height="10" rx="3" fill="#475569"/>
+    <text x="423" y="11" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">19.27 ms</text>
+    <rect x="250" y="14" width="109.9" height="10" rx="3" fill="#8b5cf6"/>
+    <text x="366" y="23" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">12.68 ms</text>
+    <rect x="250" y="26" width="103.2" height="10" rx="3" fill="#22d3ee"/>
+    <text x="360" y="35" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">11.91 ms (Wave 10 target: &lt; 4 ms)</text>
+  </g>
+
+  <!-- Row 4: denoise_resolve -->
+  <g transform="translate(0,252)">
+    <text x="236" y="18" text-anchor="end" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="600">Denoise + Resolve</text>
+    <rect x="250" y="2" width="107.2" height="10" rx="3" fill="#475569"/>
+    <text x="363" y="11" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">12.37 ms</text>
+    <rect x="250" y="14" width="37.3" height="10" rx="3" fill="#8b5cf6"/>
+    <text x="293" y="23" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">4.30 ms</text>
+    <rect x="250" y="26" width="34.3" height="10" rx="3" fill="#22d3ee"/>
+    <text x="290" y="35" fill="#67e8f9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">3.95 ms (3.13× faster)</text>
+  </g>
+
+  <!-- Row 5: turbo_pt -->
+  <g transform="translate(0,304)">
+    <text x="236" y="18" text-anchor="end" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="600">HW TurboPT (RQ)</text>
+    <rect x="250" y="2" width="2" height="10" rx="1" fill="#475569"/>
+    <rect x="250" y="14" width="16.2" height="10" rx="3" fill="#8b5cf6"/>
+    <text x="273" y="23" fill="#c4b5fd" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">1.87 ms</text>
+    <rect x="250" y="26" width="15.8" height="10" rx="3" fill="#22d3ee"/>
+    <text x="273" y="35" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">1.82 ms · 0 SW-BVH2 nodes · 12,838 caustics</text>
+  </g>
+
+  <!-- Honest footnote -->
+  <rect x="34" y="394" width="1052" height="24" rx="6" fill="#0f172a"/>
+  <text x="46" y="410" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">
+    <tspan fill="#f59e0b" font-weight="700">TBDR overlap note:</tspan>
+    vol_plumes_ms (11.63 ms moonshot / 79.23 ms base) &amp; blit_ms (0.62 ms) omitted from bars because Metal TBDR overlaps quarter_pass with m3_gi/denoise; wall-clock p50 = 35.00 ms (min 31.30 ms) vs 115.35 ms base.
+  </text>
+</svg>

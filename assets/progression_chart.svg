@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 380" width="1120" height="380" role="img" aria-label="RaysHouse Wave 4 to Wave 9 Progression — Wall p50, HDR MAE, and Caustic Hits">
+  <rect width="1120" height="380" rx="14" fill="#0b1120" stroke="#1e293b" stroke-width="1.5"/>
+
+  <text x="34" y="40" fill="#f8fafc" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700">Wave 4 → Wave 9 Progression (Measured 1920×1080 Apple M5 Metal)</text>
+  <text x="34" y="61" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">Every point directly pulled from docs/scorecards/wave*_ab_scorecard.json · all_passed=true</text>
+
+  <!-- Panel 1: Wall-clock p50 ms (left) -->
+  <g transform="translate(34,84)">
+    <rect width="510" height="270" rx="10" fill="#0f172a" stroke="#1e293b"/>
+    <text x="18" y="26" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700">Wall Frame Time p50 (ms) — lower is better</text>
+
+    <!-- y=50..215 => 0..160ms; scale: y = 215 - (val/160)*165 -->
+    <g stroke="#1e293b" stroke-width="1" stroke-dasharray="3,3">
+      <line x1="48" y1="50" x2="486" y2="50"/>
+      <line x1="48" y1="91.25" x2="486" y2="91.25"/>
+      <line x1="48" y1="132.5" x2="486" y2="132.5"/>
+      <line x1="48" y1="173.75" x2="486" y2="173.75"/>
+      <line x1="48" y1="215" x2="486" y2="215"/>
+    </g>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#64748b" text-anchor="end">
+      <text x="42" y="54">160</text>
+      <text x="42" y="95">120</text>
+      <text x="42" y="136">80</text>
+      <text x="42" y="177">40</text>
+      <text x="42" y="218">0</text>
+    </g>
+
+    <!-- x positions: W4=78, W5b=154, W6=230, W7=306, W8=382, W9=458 -->
+    <!-- Baseline line: 118.58, 133.00, 150.42, 136.27, 106.40, 115.35 -->
+    <polyline fill="none" stroke="#64748b" stroke-width="2.2" stroke-dasharray="5,4"
+      points="78,92.7 154,77.8 230,59.9 306,74.5 382,105.3 458,96.0"/>
+    <!-- Moonshot line: 54.48, 63.38, 70.92, 74.16, 52.89, 35.00 -->
+    <polyline fill="none" stroke="#22d3ee" stroke-width="3"
+      points="78,158.8 154,149.6 230,141.9 306,138.5 382,160.5 458,178.9"/>
+
+    <!-- Baseline points -->
+    <g fill="#64748b">
+      <circle cx="78" cy="92.7" r="3.5"/><circle cx="154" cy="77.8" r="3.5"/><circle cx="230" cy="59.9" r="3.5"/>
+      <circle cx="306" cy="74.5" r="3.5"/><circle cx="382" cy="105.3" r="3.5"/><circle cx="458" cy="96.0" r="3.5"/>
+    </g>
+    <!-- Moonshot points -->
+    <g fill="#22d3ee" stroke="#0f172a" stroke-width="1.5">
+      <circle cx="78" cy="158.8" r="4.5"/><circle cx="154" cy="149.6" r="4.5"/><circle cx="230" cy="141.9" r="4.5"/>
+      <circle cx="306" cy="138.5" r="4.5"/><circle cx="382" cy="160.5" r="4.5"/><circle cx="458" cy="178.9" r="5.5"/>
+    </g>
+
+    <!-- Value labels -->
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#67e8f9" text-anchor="middle">
+      <text x="78" y="176">54.5</text>
+      <text x="154" y="167">63.4</text>
+      <text x="230" y="159">70.9</text>
+      <text x="306" y="156">74.2</text>
+      <text x="382" y="178">52.9</text>
+      <text x="458" y="198" fill="#10b981" font-weight="700">35.0</text>
+    </g>
+    <text x="230" y="47" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">367.9k tris cap lift</text>
+    <text x="382" y="96" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">HW RQ</text>
+    <text x="458" y="87" text-anchor="middle" fill="#10b981" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">3.30×</text>
+
+    <!-- X axis -->
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94a3b8" text-anchor="middle">
+      <text x="78" y="236">W4</text><text x="154" y="236">W5b</text><text x="230" y="236">W6</text>
+      <text x="306" y="236">W7</text><text x="382" y="236">W8</text><text x="458" y="236">W9</text>
+    </g>
+    <text x="18" y="256" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">--- Baseline (115.4 ms in W9)   ━━ Moonshot (min 31.3 ms in W9)</text>
+  </g>
+
+  <!-- Panel 2: HDR MAE & Caustics (right) -->
+  <g transform="translate(576,84)">
+    <rect width="510" height="270" rx="10" fill="#0f172a" stroke="#1e293b"/>
+    <text x="18" y="26" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700">HDR MAE ↓ &amp; Caustic Hits ↑</text>
+
+    <!-- MAE grid y=50..215 => 0..0.040 -->
+    <g stroke="#1e293b" stroke-width="1" stroke-dasharray="3,3">
+      <line x1="48" y1="50" x2="486" y2="50"/>
+      <line x1="48" y1="91.25" x2="486" y2="91.25"/>
+      <line x1="48" y1="132.5" x2="486" y2="132.5"/>
+      <line x1="48" y1="173.75" x2="486" y2="173.75"/>
+      <line x1="48" y1="215" x2="486" y2="215"/>
+    </g>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#64748b" text-anchor="end">
+      <text x="42" y="54">.04</text>
+      <text x="42" y="95">.03</text>
+      <text x="42" y="136">.02</text>
+      <text x="42" y="177">.01</text>
+      <text x="42" y="218">0</text>
+    </g>
+
+    <!-- Caustic bars (background, max 14000 => height 130px) -->
+    <!-- W7=5948, W8=12840, W9=12838 -->
+    <rect x="292" y="159.8" width="28" height="55.2" rx="3" fill="#f59e0b" fill-opacity="0.28" stroke="#f59e0b" stroke-opacity="0.5"/>
+    <rect x="368" y="95.8" width="28" height="119.2" rx="3" fill="#f59e0b" fill-opacity="0.28" stroke="#f59e0b" stroke-opacity="0.5"/>
+    <rect x="444" y="95.8" width="28" height="119.2" rx="3" fill="#f59e0b" fill-opacity="0.28" stroke="#f59e0b" stroke-opacity="0.5"/>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#fbbf24" text-anchor="middle">
+      <text x="306" y="155">5.9k</text>
+      <text x="382" y="91">12.8k</text>
+      <text x="458" y="91">12.8k</text>
+    </g>
+
+    <!-- MAE line: 0.03263, 0.03153, 0.03141, 0.02117, 0.01802, 0.01792 -->
+    <!-- y = 215 - (val/0.04)*165 -->
+    <polyline fill="none" stroke="#34d399" stroke-width="3"
+      points="78,80.4 154,84.9 230,85.4 306,127.7 382,140.7 458,141.1"/>
+    <g fill="#34d399" stroke="#0f172a" stroke-width="1.5">
+      <circle cx="78" cy="80.4" r="4.5"/><circle cx="154" cy="84.9" r="4.5"/><circle cx="230" cy="85.4" r="4.5"/>
+      <circle cx="306" cy="127.7" r="4.5"/><circle cx="382" cy="140.7" r="4.5"/><circle cx="458" cy="141.1" r="5.5"/>
+    </g>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.8" fill="#6ee7b7" text-anchor="middle">
+      <text x="78" y="70">.0326</text>
+      <text x="154" y="74">.0315</text>
+      <text x="230" y="75">.0314</text>
+      <text x="306" y="117">.0212</text>
+      <text x="382" y="130">.0180</text>
+      <text x="458" y="130" font-weight="700">.0179</text>
+    </g>
+
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94a3b8" text-anchor="middle">
+      <text x="78" y="236">W4</text><text x="154" y="236">W5b</text><text x="230" y="236">W6</text>
+      <text x="306" y="236">W7</text><text x="382" y="236">W8</text><text x="458" y="236">W9</text>
+    </g>
+    <text x="18" y="256" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">━━ Linear HDR MAE (max_abs: 35.84 → 4.09)   ▮ Refracted Caustic Hits</text>
+  </g>
+</svg>
