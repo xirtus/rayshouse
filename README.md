@@ -5,17 +5,47 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MPL--2.0-10b981?style=flat-square" alt="MPL-2.0 License" /></a>
   <img src="https://img.shields.io/badge/Rust-pure--rust-f97316?style=flat-square&logo=rust&logoColor=white" alt="Pure Rust" />
-  <img src="https://img.shields.io/badge/wgpu-30.0%20%2F%20Metal%20RQ-06b6d4?style=flat-square" alt="wgpu 30" />
-  <img src="https://img.shields.io/badge/Emerald%202--Light-29.1%20ms%20(2.85%C3%97)-10b981?style=flat-square" alt="29.09 ms 1080p 2-light" />
-  <img src="https://img.shields.io/badge/W11%20GPU-19.91%20ms%20(50.2%20FPS)-06b6d4?style=flat-square" alt="19.91 ms total GPU 50.2 FPS" />
-  <img src="https://img.shields.io/badge/RTX%20x17%20PR%20785--25%20MB%20VRAM-22d3ee?style=flat-square" alt="PR 785 Merged -25 MB VRAM" />
-  <img src="https://img.shields.io/badge/GAP__AUDITOR-SHIP%20(P0%3D0%20%7C%20P1%3D0)-10b981?style=flat-square" alt="GAP_AUDITOR SHIP P0=0 P1=0" />
+  <img src="https://img.shields.io/badge/wgpu-30.0%20%2F%20WebGPU%20Core-06b6d4?style=flat-square" alt="wgpu 30 WebGPU Core" />
+  <img src="https://img.shields.io/badge/Foreplay%20PRs-72%20Merged-10b981?style=flat-square" alt="72 Merged Foreplay PRs" />
+  <img src="https://img.shields.io/badge/wasm32--WebGPU-0%20errors%20%7C%200%20warns-06b6d4?style=flat-square" alt="wasm32 WebGPU 0 errors 0 warnings" />
+  <img src="https://img.shields.io/badge/Native%20f16-1.98%C3%97%20C64%20%7C%202.43%C3%97%20NRC-22d3ee?style=flat-square" alt="Native f16 1.98x C64 and 2.43x NRC" />
+  <img src="https://img.shields.io/badge/VRAM%20Collapse--116.7%20MiB%20%401080p-10b981?style=flat-square" alt="-116.67 MiB VRAM at 1080p" />
 </p>
 
 <p align="center">
-  <b>RaysHouse</b> is an open, <code>MPL-2.0</code> real-time ray &amp; path tracer research snapshot in pure Rust + <code>wgpu</code> from <b>Foreplay</b> (<code>fp-engine</code>).<br/>
-  We publish <b>wins, failures, rejected PRs, and gap audits side by side</b> — separating what actually passed strict same-picture gates on a real <b>NVIDIA RTX (<code>x17</code>)</b> from experimental <b>Apple M5 integrated GPU</b> prototypes.
+  <b>RaysHouse</b> is an open, <code>MPL-2.0</code> real-time ray &amp; path tracer, neural cinema post-processor, and radiance-cache stack in pure Rust + <code>wgpu 30</code> from <b>Foreplay</b> (<code>fp-engine</code>).<br/>
+  We publish <b>wins, failures, rejected PRs, and zero-trust audits side by side</b> — separating verified <b>Apple M5 Metal</b> measurements from pending <b>NVIDIA RTX (<code>x17</code>)</b> and <b>UE 5.8 Lumen+DLSS</b> oracle captures.
 </p>
+
+<p align="center">
+  <a href="BENCHMARKS.md"><b>72-PR Verified Benchmark Report (<code>BENCHMARKS.md</code>)</b></a>
+  &nbsp;·&nbsp;
+  <a href="docs/scorecards/emerald_beach_w11_scorecard.json">Emerald Beach W11 Scorecard</a>
+  &nbsp;·&nbsp;
+  <a href="docs/GAP_LEDGER.md">Zero-Trust Gap Ledger</a>
+  &nbsp;·&nbsp;
+  <a href="docs/PIXSOMA_MOONSHOT_BLUEPRINT.md">PixSoma Blueprint</a>
+</p>
+
+---
+
+## 72-PR Relaunch Highlights (`foreplay-render` on `origin/master`)
+
+Full tables, test commands, and hardware caveats live in [**`BENCHMARKS.md`**](BENCHMARKS.md). Every figure below was measured on **`--release --locked`** builds on **Apple M5 (Metal, `wgpu 30`)** with `non_finite == 0` and `0` validation errors:
+
+| Milestone | Verified Measurement | Notes |
+|---|---|---|
+| **100% WebGPU `Limits::default()`** | **`<= 8` storage bufs / `<= 4` storage tex** across all `foreplay-render` shaders | Split `neural_cloth` (`28/25/18 -> <=8`), `fluid_houdini` (`16 -> <=7`), `visbuf_3dgs` (`12/9 -> <=7`), `causal_splats` (`29/12/9 -> <=6`), `sun_time_bake` (`3/8`), `light_tree` (`4/8`). |
+| **`wasm32-unknown-unknown` WebGPU Gate** | **`0` errors, `0` warnings** (`cargo check -p foreplay-render --target wasm32-unknown-unknown --locked --lib`) | Browser-ready WebGPU compilation cleanly gated on `master`. |
+| **Native `enable f16;` Kernels (`f16` I/O + `f32` accum)** | **`1.90×`–`1.98×`** `pixsoma_full_c64` (`20.743 -> 10.454 ms` @ `256×256`), **`2.41×`** `haar_nrc`, **`2.43×`** `sun_nrc` (`1.100 -> 0.453 ms`) | Strictly gated on `wgpu::Features::SHADER_F16`; `0 B` extra VRAM; `0.000000`–`0.000004` max error; `sun_time_bake` honestly kept opt-in default-off (`1.04×–1.06×`). |
+| **1080p VRAM Collapse (`new_external()`)** | **`-116.67 MiB`** (`195.44 -> 78.77 MiB`) in `carve_live` (`-41.53 MiB` live capture); **`-41.53 MiB`** in `pipeline.rs` + TAA (`191.49 -> 149.96 MiB` alpine / `223.13 -> 181.60 MiB` 3-stage); **`-126.57 MiB`** `gaussian_air` | Bit-exact HDR/RGBA8 parity, `0 LSB` standalone / `<= 1 LSB` fused locked-UI drift. |
+| **4 Calibrated `FPCINE01` Film Stocks (`12,432 B`)** | **`20.25 µs` p50** (`0.020 ms < 0.1 ms`, `200×` swaps) zero-alloc hot-swap | `AlpineDaylight`, `CoastalGoldenHour`, `TungstenLowKey`, `NightAnamorphic`; `0 LSB` locked-UI drift. |
+| **World-Space Gaussian Splat Radiance Cache** | **`0` disocclusion ghosting**, **`0.0` return drift** across 6-frame rapid yaw/pitch sweep (`4/8` storage bufs) | Persistent world-space EMA cache (`WorldSplatRadianceCache`) writing bit-exact `emissive_rg11b10`. |
+| **`LightTree` (`1,024` Lights / `2,048` Nodes)** | **`1.168 ms`** Metal build (incl. readback), **`319.15×`** variance reduction vs `PowerCdfBaseline` | `0.000000` max node / WGSL importance / defensive-PDF error vs CPU reference. |
+| **Race-Free `AtomicU8` Idle-Safe GPU Readbacks** | **`0` blocking `poll`/`recv().unwrap()`** deadlocks across renderers | `PENDING`/`COMPLETED`/`ABANDONED` self-unmap handshake + alignment-safe `Pod` copies. |
+| **10-Gate Scorecard + Oracle CLI & Open-HDR Trainer** | `real_video_scorecard.py --compare-oracle --report-md` (`23/23` tests) + `pixsoma_open_hdr_colab_train.py` (`7/7` tests) | Enforces `OPEN_SOURCE_LICENSE_LEDGER.json` (`HDR-GS`, `WildRelight`, `S2R-HDR`), exact `47,444 B` `PXSM` v2 & `12,432 B` `FPCINE01` codecs. |
+
+> **Honest Hardware Disclosure:** All 72-PR timings above were measured on **Apple M5 (Metal, integrated GPU)** via `wgpu 30`. Discrete GPU (**NVIDIA RTX 3070 `x17`**) and matched-scene **UE 5.8 Lumen+DLSS** oracle captures are pending live runs via `scripts/real_video_scorecard.py --compare-oracle` and are not claimed as measured yet.
 
 ---
 
@@ -239,6 +269,7 @@ rayshouse/
 ├── scripts/
 │   └── check_rayshouse_wiring.py           # Real call-graph honesty & 1080p/4K wall auditor
 ├── src/rays_house/                         # Complete MPL-2.0 Rust + WGSL snapshot (21 modules)
+├── BENCHMARKS.md                           # 72-PR verified benchmark & hardening report
 ├── LICENSE                                 # Mozilla Public License 2.0
 └── README.md
 ```
